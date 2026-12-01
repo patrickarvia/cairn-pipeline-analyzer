@@ -314,16 +314,229 @@ li{line-height:1.65}
 @keyframes cairn-spin{to{transform:rotate(360deg)}}
 @keyframes cairn-rise{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.analysis-progress .progress-mark,.results.reveal>.kpis>.kpi{animation:none!important}}
+/* Source cards: equal widths, aligned actions, and comfortable responsive columns.
+   Subgrid shares label, heading and description heights across cards in each row. */
+.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.entry-grid>.entry-card{
+  display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0;
+  padding:20px;align-content:start
+}
+.entry-card>.entry-label{margin:0 0 10px}
+.entry-card>h2{font-size:20px;line-height:1.3;margin:0 0 10px}
+.entry-card>p{font-size:13px;line-height:1.6;margin:0 0 18px}
+.entry-actions{min-width:0;align-self:start}
+.entry-actions>.crm-btn,.entry-actions>.demo-btn{width:100%;min-height:48px;padding:12px 10px;font-size:13px;line-height:1.35}
+.entry-actions>.drop{min-height:96px;padding:18px 12px}
+.entry-actions>.drop strong{font-size:14px;line-height:1.35}
+.entry-actions>.drop span{display:block;margin-top:6px;line-height:1.4}
+@media(max-width:1120px){
+  .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:640px){
+  .entry-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .entry-grid>.entry-card{padding:20px}
+}
+
+/* Small locally hosted CRM marks; keep the action labels and existing button behavior. */
+.entry-actions>.crm-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center}
+.entry-actions>.crm-btn::before{
+  content:"";display:block;width:20px;height:20px;flex:0 0 20px;
+  background-repeat:no-repeat;background-position:center;background-size:contain
+}
+#hubspotBtn::before{background-image:url("./assets/hubspot-mark.svg")}
+#salesforceBtn::before{background-image:url("./assets/salesforce-mark.svg")}
+
+/* Cairn 2026 premium presentation: visual-only, leaving all CRM and audit handlers intact. */
+:root {
+  --navy:#0b1d20; --navy2:#183238; --gold:#eab569; --cream:#f5f2eb;
+  --white:#fcfaf6; --ink:#13272b; --muted:#56686a; --border:#dfddd5;
+  --green:#136b65; --green-soft:#edf4f0; --panel:#eeeae1;
+  --shadow:0 16px 45px rgba(17,31,30,.055);
+}
+body{background:var(--cream);color:var(--ink);font-feature-settings:"kern" 1}
+.shell{max-width:1160px;padding:24px 24px 72px}
+.product-header{
+  isolation:isolate;position:relative;overflow:hidden;display:grid;
+  grid-template-columns:182px minmax(0,1fr);gap:26px;
+  background:linear-gradient(115deg,#081b1e 0%,#11282c 57%,#162d30 100%);
+  border:1px solid #233b3b;border-radius:22px;
+  min-height:224px;padding:34px 42px 35px;margin-bottom:18px;
+  box-shadow:0 16px 30px rgba(12,28,30,.075)
+}
+.product-header::before{left:42px;top:25px;width:43px;height:2px;background:var(--gold)}
+.product-header>.eyebrow,.product-header>.title-wrap{z-index:1;position:relative}
+.product-header>.eyebrow{padding-top:18px;color:var(--gold);font-size:12px;letter-spacing:.19em;font-weight:750;white-space:nowrap}
+.product-header>.title-wrap{min-width:0;max-width:720px}
+.title-wrap h1{
+  font-family:Georgia,"Times New Roman",serif;font-weight:500;
+  font-size:clamp(38px,4.3vw,52px);line-height:1.07;
+  letter-spacing:-.045em;color:#f8f5ec;margin:0
+}
+.product-header .sub{
+  font-size:15px;line-height:1.6;color:#d2dcda;
+  margin-top:12px;max-width:605px;text-wrap:pretty
+}
+.product-header .privacy{
+  display:flex;gap:10px;align-items:center;max-width:670px;
+  margin-top:20px;padding:11px 14px;border-radius:9px;
+  border:1px solid rgba(173,211,204,.18);
+  background:rgba(54,112,105,.26);color:#d9e9e4;
+  font-size:12px;line-height:1.5;font-weight:500;
+  backdrop-filter:blur(8px)
+}
+.privacy-lock{flex:0 0 18px;color:#eabb73}
+.hero-art{position:absolute;z-index:0;inset:0 0 0 auto;width:50%;pointer-events:none;opacity:.88;mask-image:linear-gradient(90deg,transparent,black 36%)}
+.hero-art svg{display:block;width:100%;height:100%}
+.flow-progress{
+  background:var(--white);border-color:#e2ded7;border-radius:15px;
+  margin-bottom:18px;padding:16px 22px;box-shadow:0 8px 18px rgba(17,31,30,.018)
+}
+.flow-progress li{font-size:12px;font-weight:650;letter-spacing:-.01em}
+.flow-progress .flow-num{border-radius:50%}
+.upload{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}
+.entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.entry-grid>.entry-card{
+  display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start;min-width:0;
+  border-radius:19px;border:1px solid #dfddd5;padding:23px 25px;
+  background:linear-gradient(140deg,#fffefa 0%,#fcfaf6 100%);
+  box-shadow:0 11px 25px rgba(18,34,35,.035);
+  transition:border-color .2s,transform .2s,box-shadow .2s
+}
+.entry-grid>.entry-card:hover{transform:translateY(-2px);border-color:#c9c9bf;box-shadow:0 17px 30px rgba(18,34,35,.07)}
+.entry-grid>.entry-card:focus-within{border-color:#9bb7b0;box-shadow:0 0 0 3px rgba(19,107,101,.08)}
+.entry-grid>.entry-card.crm{background:linear-gradient(132deg,#edf4ef 0%,#eaf1ef 100%);border-color:#d3e0d9}
+.entry-grid>.entry-card.crm:nth-child(3){background:linear-gradient(135deg,#eef3f4 0%,#e9f0f1 100%);border-color:#d5e1e3}
+.entry-grid>.entry-card.demo{background:linear-gradient(128deg,#fff6e9 0%,#faecda 100%);border-color:#eddec9}
+.entry-card>.entry-label{
+  display:flex;align-items:center;gap:12px;font-size:11px;
+  letter-spacing:.115em;color:#85622f;font-weight:780;
+  margin:0 0 6px;min-height:35px
+}
+.entry-card.crm>.entry-label{color:#416d64}
+.entry-card.demo>.entry-label{color:#8b632c}
+.source-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;
+  background:#edf0eb;color:#2b6c64
+}
+.entry-card.crm .source-icon{background:#dcece5;color:#1e6b61}
+.entry-card.crm:nth-child(3) .source-icon{background:#dce8ea;color:#2f6671}
+.entry-card.demo .source-icon{background:#f3e4cc;color:#8e642e}
+.entry-card>h2{
+  font-family:Georgia,"Times New Roman",serif;font-size:24px;
+  line-height:1.15;font-weight:600;letter-spacing:-.032em;color:#14282c;margin:0 0 8px
+}
+.entry-card>p{font-size:14px;line-height:1.55;color:#54686a;margin:0 0 13px;max-width:420px}
+.entry-actions{min-width:0;align-self:start}
+.entry-actions>.crm-btn,.entry-actions>.demo-btn,.sample-ready .primary{
+  border-radius:9px;min-height:46px;
+  background:linear-gradient(180deg,#122e32 0%,#071a1e 100%);
+  color:#fff;font-weight:650;font-size:13px;letter-spacing:.005em;
+  box-shadow:0 3px 0 rgba(9,24,27,.08);transition:background .18s,transform .18s,box-shadow .18s
+}
+.entry-actions>.crm-btn:hover,.entry-actions>.demo-btn:hover,.sample-ready .primary:hover{
+  filter:none;background:linear-gradient(180deg,#1b4649,#0b292d);box-shadow:0 6px 16px rgba(9,24,27,.14)
+}
+.entry-actions>.crm-btn:active,.entry-actions>.demo-btn:active{transform:translateY(1px)}
+.entry-actions>.drop{
+  min-height:96px;background:rgba(255,255,255,.48);
+  border:1px dashed #b3c2be;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;padding:15px 18px
+}
+.entry-actions>.drop::before{
+  content:"⇧";display:block;font-size:26px;line-height:1;color:#326d69;
+  font-weight:400;margin-bottom:2px
+}
+.entry-actions>.drop strong{font-size:13px;max-width:300px}
+.entry-actions>.drop span{font-size:12px;margin:0}
+.entry-actions>.drop:hover{background:#f1f6f3;border-color:#517f78}
+.crm-note,.demo-note{font-size:11px;line-height:1.55;color:#566b68;margin-top:10px}
+.demo-note{color:#756752}
+.sample-ready{
+  border:1px solid #e6d5b9;border-radius:16px;
+  background:linear-gradient(110deg,#fff9ef,#fbecd9);
+  padding:19px 22px;box-shadow:0 10px 24px rgba(35,39,27,.03)
+}
+.sample-ready h3{
+  font-family:Georgia,"Times New Roman",serif;font-size:21px;letter-spacing:-.025em;color:#1a3031
+}
+.sample-badge{border-radius:6px;letter-spacing:.12em;font-size:10px;background:#f4e2c3;color:#71501e}
+.sample-ready .primary{margin-top:16px;min-height:44px}
+.upload>.row{margin-top:16px}
+.upload .ghost{font-size:12px;font-weight:600;border-radius:8px;padding:9px 14px}
+.upload>.hint{font-size:12px;line-height:1.7;max-width:900px;color:#6a797a}
+.footer{padding-top:13px;border-top:1px solid #dcd8ce;font-size:11px}
+button:focus-visible,.drop:focus-visible{outline:3px solid #bd9361;outline-offset:3px}
+@media(max-width:920px){
+  .product-header{grid-template-columns:1fr;gap:11px;padding:32px}
+  .product-header::before{left:32px}
+  .product-header>.eyebrow{padding-top:6px}
+  .hero-art{width:56%;opacity:.53}
+  .product-header>.title-wrap{max-width:680px}
+}
+@media(max-width:760px){
+  .shell{padding:16px 15px 46px}
+  .product-header{padding:29px 26px 26px;min-height:0;border-radius:19px}
+  .product-header::before{left:26px;top:17px}
+  .product-header>.eyebrow{font-size:10px;padding-top:5px}
+  .title-wrap h1{font-size:clamp(33px,7vw,43px)}
+  .product-header .sub{font-size:14px;margin-top:11px}
+  .product-header .privacy{font-size:11px;margin-top:15px;padding:10px}
+  .hero-art{width:85%;opacity:.18}
+  .entry-grid{grid-template-columns:1fr;gap:14px}
+  .entry-grid>.entry-card{padding:20px;grid-row:auto;grid-template-rows:auto;gap:0}
+  .entry-card>.entry-label{margin-bottom:11px}
+  .entry-card>h2{font-size:23px;margin-bottom:10px}
+  .entry-card>p{margin-bottom:18px}
+  .flow-progress{padding:13px;margin-bottom:14px}
+  .flow-progress ol{gap:8px}
+  .flow-progress li{gap:6px;font-size:10px}
+  .entry-actions>.crm-btn,.entry-actions>.demo-btn{min-height:48px}
+  .sample-ready{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-grid>.entry-card,.entry-actions>.crm-btn,.entry-actions>.demo-btn{transition:none}
+  .entry-grid>.entry-card:hover{transform:none}
+}
+
+
+/* Public release boundary: Salesforce partner approval pending. */
+.entry-card.salesforce-preview .crm-btn:disabled{opacity:1;background:#607477;color:#eef3ef;cursor:not-allowed;box-shadow:none;filter:none}
+.entry-card.salesforce-preview .crm-note{font-weight:600;color:#596e70}
+
 </style>
 </head>
 <body>
 <div class="shell">
   <header class="product-header">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 680 285" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroGlow" cx="71%" cy="60%" r="69%"><stop stop-color="#446468" stop-opacity=".62"/><stop offset="1" stop-color="#102025" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ridge" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#799293"/><stop offset=".30" stop-color="#3e585b"/><stop offset="1" stop-color="#0b1b20"/></linearGradient>
+          <linearGradient id="ridgeNear" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#455c60"/><stop offset="1" stop-color="#07181c"/></linearGradient>
+        </defs>
+        <rect width="680" height="285" fill="url(#heroGlow)"/>
+        <g fill="none" stroke="#cba773" stroke-width=".9" opacity=".31">
+          <path d="M240 -14 C320 18 375 -8 450 32 S584 56 690 -8"/><path d="M246 15 C326 48 372 23 447 61 S573 83 690 15"/>
+          <path d="M259 41 C338 74 382 51 450 89 S584 108 696 46"/><path d="M279 65 C356 98 390 77 468 111 S590 132 692 79"/>
+          <path d="M292 95 C374 129 416 105 493 144 S604 160 695 111"/>
+          <path d="M310 125 C395 152 438 138 509 171 S623 186 696 148"/>
+        </g>
+        <path fill="url(#ridge)" d="M220 286 L340 231 373 240 422 173 450 196 493 119 516 140 559 54 603 127 624 111 682 207 682 286Z"/>
+        <path fill="#dbe5e0" opacity=".74" d="M493 119 516 140 559 54 603 127 581 110 563 91 551 109 543 97 525 143 511 128Z"/>
+        <path fill="#90a8a5" opacity=".48" d="M422 173 450 196 493 119 504 147 482 157 463 191 444 186Z"/>
+        <path fill="#0f2428" opacity=".65" d="M560 58 591 151 626 118 682 216 682 286 528 286 561 167 546 131Z"/>
+        <path fill="url(#ridgeNear)" d="M24 285 186 255 263 265 350 207 400 242 468 210 525 260 584 231 682 260 682 286Z"/>
+        <path fill="#0b1b20" opacity=".78" d="M0 276 120 264 205 271 288 249 359 267 433 250 493 265 582 251 682 266 682 286H0Z"/>
+      </svg>
+    </div>
     <div class="eyebrow">CAIRN GTM</div>
     <div class="title-wrap">
       <h1>Pipeline Analyzer</h1>
       <div class="sub">Turn CRM stage labels into evidence: deal risk, missing stakeholders, stale opportunities, forecast gaps, and concrete next actions.</div>
-      <div class="privacy">🔒 Uploaded files stay in your browser. Connected CRM imports are read-only and are not stored by Cairn.</div>
+      <div class="privacy"><svg class="privacy-lock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Uploaded files stay in your browser. Connected CRM imports are read-only and are not stored by Cairn.</span></div>
     </div>
   </header>
   <nav class="flow-progress" aria-label="Analysis workflow"><ol>
@@ -335,35 +548,50 @@ li{line-height:1.65}
   <section class="upload">
     <div class="entry-grid">
       <div class="entry-card">
-        <div class="entry-label">Your pipeline</div>
+        <div class="entry-label"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3.5h7l4 4V20H7z"/><path d="M14 3.5v4h4"/><path d="M10 15h5m-2.5-2.5v5"/></svg></span><span>Your pipeline</span></div>
         <h2>Analyze your CRM export</h2>
         <p>Upload a CSV or Excel file and Cairn will map the fields before analysis.</p>
+        <div class="entry-actions">
         <label class="drop" id="dropZone" for="fileInput">
           <strong>Drop a CSV or Excel pipeline export here</strong>
           <span>or click to choose a file</span>
         </label>
         <input id="fileInput" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" />
-
+        </div>
       </div>
 
       <div class="entry-card crm">
-        <div class="entry-label">HubSpot · Read-only</div>
+        <div class="entry-label"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.5 7.5 10.8 16M16.5 7.5 13.2 16M8 6h8"/></svg></span><span>HubSpot · Read-only</span></div>
         <h2>Import deals directly</h2>
         <p>Connect HubSpot and send your open deals through Cairn's same field-mapping review.</p>
+        <div class="entry-actions">
         <button id="hubspotBtn" class="crm-btn" type="button">Connect HubSpot →</button>
         <div id="hubspotStatus" class="crm-note" role="status" aria-live="polite">No CRM records are stored by Cairn.</div>
          <div id="hubspotConnection" class="crm-connection" hidden>
            <span class="crm-indicator"><span class="crm-dot" aria-hidden="true"></span><span id="hubspotConnectedLabel">HubSpot connected · read-only</span></span>
            <button id="hubspotDisconnect" class="crm-disconnect" type="button">Disconnect</button>
          </div>
+        </div>
+      </div>
+
+      <div class="entry-card crm salesforce-preview">
+        <div class="entry-label"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 18a4.6 4.6 0 0 1-.4-9.2A6.4 6.4 0 0 1 18.4 9a4.7 4.7 0 0 1-.9 9z"/><path d="M8 13h8M8 16h6"/></svg></span><span>Salesforce · Preview</span></div>
+        <h2>Salesforce opportunity import</h2>
+        <p>Read-only Salesforce import is working in our test environment. Public access is pending partner approval.</p>
+        <div class="entry-actions">
+          <button class="crm-btn" type="button" disabled aria-label="Salesforce public connection pending approval">Public connection pending</button>
+          <div class="crm-note" role="status">The Salesforce integration is not yet publicly available.</div>
+        </div>
       </div>
 
       <div class="entry-card demo">
-        <div class="entry-label">No file required</div>
+        <div class="entry-label"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v-3m4 3V9m4 6v-5"/></svg></span><span>No file required</span></div>
         <h2>See what Cairn finds</h2>
         <p>Try a fictional enterprise pipeline designed to demonstrate the Analyzer's risk and evidence signals.</p>
+        <div class="entry-actions">
         <button id="loadSample" class="demo-btn">Try the demo →</button>
         <div class="demo-note">Fictional opportunities · demo data only</div>
+        </div>
       </div>
     </div>
 
