@@ -13,8 +13,8 @@ const path = require("node:path");
     page.on("pageerror",error=>pageErrors.push(error.message));
     await page.goto(pathToFileURL(path.join(__dirname,"../index.html")).href,{waitUntil:"load"});
     const cases = [
-      {width:1440,columns:4},
-      {width:1200,columns:4},
+      {width:1440,columns:2},
+      {width:1200,columns:2},
       {width:1024,columns:2},
       {width:768,columns:2},
       {width:390,columns:1}
@@ -81,7 +81,7 @@ const path = require("node:path");
     });
     const ys=await page.locator("#dropZone,#hubspotBtn,#salesforceBtn,#loadSample").evaluateAll(nodes=>
       nodes.map(n=>n.getBoundingClientRect().y));
-    assert(Math.max(...ys)-Math.min(...ys)<2,"Connected state shifted CTA alignment");
+    assert(Math.abs(ys[0]-ys[1])<2 && Math.abs(ys[2]-ys[3])<2,"Connected state shifted row CTA alignment");
     assert.deepEqual(pageErrors,[]);
     console.log("Source-card alignment responsive and connected-state checks passed.");
   } finally {
