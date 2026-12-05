@@ -20,6 +20,8 @@ jobs:
         run: node --check assets/analyzer.js
       - name: Security configuration assertions
         run: node tests/security-hardening.cjs
+      - name: Independently verify SheetJS SRI digest
+        run: node tests/check-sheetjs-sri.cjs
       - name: Evidence-core regression
         run: node tests/evidence-core.cjs
       - name: Contradiction regression
