@@ -28,3 +28,20 @@ jobs:
         run: node tests/contradictions.cjs
       - name: Next-proof regression
         run: node tests/next-proof.cjs
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Playwright
+        run: npm install --no-save playwright@1.65.2
+      - name: Install Chromium and OS dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Verify demo pipeline and export in browser
+        run: node tests/browser.cjs
+      - name: Verify premium interface across viewport sizes
+        run: node tests/premium-production.cjs
