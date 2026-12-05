@@ -7,7 +7,7 @@ Branch: `security/zap-hardening-20261205` (not merged into `main`).
 - Extracted existing embedded CSS and executable JavaScript into same-origin `assets/analyzer.css` and `assets/analyzer.js`. This is a mechanical extraction: the application logic is unchanged.
 - Added response headers through `vercel.json`: Content Security Policy, frame-ancestors/X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy, and Permissions-Policy.
 - Restricted the homepage's exposed `Access-Control-Allow-Origin` from `*` to the exact production origin; verify effective response headers on the preview host.
-- Added a SHA-384 Subresource Integrity attribute and anonymous CORS mode to the pinned SheetJS 0.20.3 CDN import. The digest is taken from the ZAP passive-scan finding and **must be checked in a real preview browser**. It is not an independent vendor checksum.
+- Added a SHA-384 Subresource Integrity attribute and anonymous CORS mode to the pinned SheetJS 0.20.3 CDN import. The SHA-384 value was independently verified against the vendor-hosted file in GitHub Actions; repeat the check when updating SheetJS. A browser smoke test is still required.
 - The policy currently permits inline CSS (but not inline executable JavaScript) because the application includes static and dynamically generated `style` attributes. Tighten this after browser verification.
 - Third-party HSTS warnings from SheetJS and Google are not application-server findings.
 
