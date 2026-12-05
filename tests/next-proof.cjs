@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
 const script=fs.readFileSync(require('node:path').join(__dirname,'../assets/analyzer.js'),'utf8');
 const elements=new Map();
-const el=id=>{if(!elements.has(id))elements.set(id,{classList:{add(){},remove(){},toggle(){}},addEventListener(){},scrollIntoView(){},appendChild(){},querySelectorAll(){return []},value:'All'});return elements.get(id)};
+const el=id=>{if(!elements.has(id))elements.set(id,{classList:{add(){},remove(){},toggle(){}},addEventListener(){},scrollIntoView(){},appendChild(){},querySelectorAll(selector){if(id==='waterfall'&&selector==='.waterfall-fill'){const count=(String(this.innerHTML||'').match(/class="waterfall-fill /g)||[]).length;return Array.from({length:count},()=>({style:{}}))}return []},value:'All'});return elements.get(id)};
 let currentTime=new Date(2026,8,28,12).getTime();
 class TestDate extends Date {constructor(...args){super(...(args.length?args:[currentTime]))} static now(){return currentTime}}
 const context=vm.createContext({Date:TestDate,document:{getElementById:el,createElement:()=>el('created')},setTimeout(){},console});
