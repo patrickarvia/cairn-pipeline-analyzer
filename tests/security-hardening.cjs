@@ -17,7 +17,7 @@ assert(headers['content-security-policy'].includes("script-src 'self' https://cd
 assert(!/script-src[^;]*unsafe-inline/.test(headers['content-security-policy']));
 assert(!/style-src[^;]*unsafe-inline/.test(headers['content-security-policy']),'Inline CSS must not be allowed');
 assert(headers['content-security-policy'].includes("style-src-attr 'none'"));
-assert(!/\\sstyle=/.test(html),'HTML must not contain style attributes');
+assert(!/\sstyle=/.test(html),'HTML must not contain style attributes');
 const appJs=fs.readFileSync(path.join(root,'assets/analyzer.js'),'utf8');
 assert(!/style="/.test(appJs),'Generated HTML must not contain style attributes');
 assert(headers['content-security-policy'].includes("frame-ancestors 'none'"));
