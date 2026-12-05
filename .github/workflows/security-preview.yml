@@ -41,7 +41,15 @@ jobs:
         run: npm install --no-save playwright@1.65.2
       - name: Install Chromium and OS dependencies
         run: npx playwright install --with-deps chromium
-      - name: Verify demo pipeline and export in browser
-        run: node tests/browser.cjs
-      - name: Verify premium interface across viewport sizes
-        run: node tests/premium-production.cjs
+      - name: Run browser tests using local HTTP and enforced CSP
+        run: |
+          set -euo pipefail
+          node tests/local-server.cjs > /tmp/cairn-browser-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://127.0.0.1:8787/ > /dev/null; then break; fi
+            sleep 1
+          done
+          TEST_BASE_URL=http://127.0.0.1:8787/ node tests/browser.cjs
+          TEST_BASE_URL=http://127.0.0.1:8787/ node tests/premium-production.cjs

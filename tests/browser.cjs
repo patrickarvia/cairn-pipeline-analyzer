@@ -5,7 +5,7 @@ const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[],network=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
-await page.goto(require('node:url').pathToFileURL(require('node:path').join(__dirname,'../index.html')).href);
+await page.goto(process.env.TEST_BASE_URL || require('node:url').pathToFileURL(require('node:path').join(__dirname,'../index.html')).href);
 await page.click('#loadSample');await page.click('#analyzeSampleBtn');
 await page.locator('#results').waitFor({state:'visible'});
 assert.equal(await page.locator('[data-flow="results"]').getAttribute('aria-current'),'step');
@@ -48,7 +48,20 @@ await page.locator('#mappingSection').waitFor({state:'visible'});await page.clic
 assert.equal(await page.locator('#dealList .deal-name').textContent(),'Dropped Deal');
 assert.equal(await page.locator('#kContradictions').textContent(),'0');assert.equal(await page.locator('.contradiction-callout').count(),0);
 assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-assert(network.every(url=>url.startsWith('https://cdn.sheetjs.com/')));assert.deepEqual(errors,[]);
+await Promise.all([page.waitForEvent('load'),page.click('#reset')]);
+const workbook=await page.evaluate(()=>{
+ if(typeof XLSX==='undefined')throw new Error('SheetJS unavailable or SRI blocked');
+ const ws=XLSX.utils.aoa_to_sheet([['Opportunity Name','Amount','Stage','Close Date'],['Excel Test Deal','80000','Discovery','2030-01-01']]);
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Pipeline');
+ return XLSX.write(wb,{type:'base64',bookType:'xlsx'});
+});
+await page.setInputFiles('#fileInput',{name:'pipeline.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(workbook,'base64')});
+await page.locator('#mappingSection').waitFor({state:'visible'});
+await page.click('#analyzeBtn');
+await page.locator('#results').waitFor({state:'visible'});
+assert.equal(await page.locator('#dealList .deal-name').textContent(),'Excel Test Deal');
+const origin=process.env.TEST_BASE_URL||'';
+assert(network.every(url=>url.startsWith('https://cdn.sheetjs.com/')||(origin&&url.startsWith(origin))||url.startsWith('https://cairngtm.com/')));assert.deepEqual(errors,[]);
 console.log('Browser checks passed: demo, filters, full CSV, desktop/mobile overflow, reset, upload, auto/manual mapping, drag/drop, empty ledger, no network/storage, no console errors.');
 await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

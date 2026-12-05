@@ -282,8 +282,8 @@ li{line-height:1.65}
   content:"";display:block;width:20px;height:20px;flex:0 0 20px;
   background-repeat:no-repeat;background-position:center;background-size:contain
 }
-#hubspotBtn::before{background-image:url("./assets/hubspot-mark.svg")}
-#salesforceBtn::before{background-image:url("./assets/salesforce-mark.svg")}
+#hubspotBtn::before{background-image:url("./hubspot-mark.svg")}
+#salesforceBtn::before{background-image:url("./salesforce-mark.svg")}
 
 /* Cairn 2026 premium presentation: visual-only, leaving all CRM and audit handlers intact. */
 :root {

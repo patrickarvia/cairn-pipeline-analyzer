@@ -13,7 +13,7 @@ const fs = require("node:fs");
     const page = await browser.newPage({viewport:{width:1440,height:900}});
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
-    await page.goto(pathToFileURL(path.join(root, "index.html")).href,{waitUntil:"load"});
+    await page.goto(process.env.TEST_BASE_URL || pathToFileURL(path.join(root, "index.html")).href,{waitUntil:"load"});
 
     for (const width of [1440,1200,1024,768,390,320]) {
       await page.setViewportSize({width,height:900});
