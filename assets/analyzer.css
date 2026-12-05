@@ -443,3 +443,10 @@ button:focus-visible,.drop:focus-visible{outline:3px solid #bd9361;outline-offse
 /* Public release boundary: Salesforce partner approval pending. */
 .entry-card.salesforce-preview .crm-btn:disabled{opacity:1;background:#607477;color:#eef3ef;cursor:not-allowed;box-shadow:none;filter:none}
 .entry-card.salesforce-preview .crm-note{font-weight:600;color:#596e70}
+
+/* CSP-safe replacements for former HTML style attributes. */
+.mapping-guidance{margin:4px 0 0}
+.u-margin-zero{margin:0}
+.u-margin-bottom-three{margin-bottom:3px}
+.u-width-auto{width:auto}
+.proof-section-title{margin-top:14px}

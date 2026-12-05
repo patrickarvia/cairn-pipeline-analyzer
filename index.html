@@ -182,13 +182,13 @@
       <div>
         <h3>Field mapping</h3>
         <div id="mappingSource" class="source-context"></div>
-        <div class="hint" style="margin:4px 0 0">Cairn matched the fields it recognizes. High-confidence matches are ready to go; review anything marked <strong>Check</strong> or <strong>Not mapped</strong>.</div>
+        <div class="hint mapping-guidance">Cairn matched the fields it recognizes. High-confidence matches are ready to go; review anything marked <strong>Check</strong> or <strong>Not mapped</strong>.</div>
       </div>
       <div id="mappingSummary" class="mapping-summary" aria-live="polite"></div>
     </div>
     <div id="mappingGrid" class="mapping-grid"></div>
     <div class="mapping-actions">
-      <div id="mappingActionNote" class="hint" style="margin:0" role="status" aria-live="polite"></div>
+      <div id="mappingActionNote" class="hint u-margin-zero" role="status" aria-live="polite"></div>
       <button id="analyzeBtn" class="primary">Analyze pipeline →</button>
     </div>
   </section>
@@ -240,15 +240,15 @@
     <div class="panel">
       <div class="deal-controls">
         <div>
-          <div class="section-title" style="margin-bottom:3px">Deal review</div>
-          <div id="dealCount" class="hint" style="margin:0"></div>
+          <div class="section-title u-margin-bottom-three">Deal review</div>
+          <div id="dealCount" class="hint u-margin-zero"></div>
         </div>
-        <div class="row" style="margin:0">
-          <select aria-label="Evidence state" id="filterStatus" style="width:auto">
+        <div class="row u-margin-zero">
+          <select aria-label="Evidence state" id="filterStatus" class="u-width-auto">
             <option value="All">All evidence states</option>
             <option>Evidence Supported</option><option>Assumption Dependent</option>
           </select>
-          <select id="filterContradictions" aria-label="Contradiction state" style="width:auto">
+          <select id="filterContradictions" aria-label="Contradiction state" class="u-width-auto">
             <option value="All">All contradiction states</option>
             <option value="Has">Has contradictions</option>
             <option value="None">No contradictions</option>

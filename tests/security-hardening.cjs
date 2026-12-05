@@ -15,6 +15,11 @@ assert(/crossorigin="anonymous"/.test(sheet[0]),'Cross-origin SRI requires CORS'
 const headers=Object.fromEntries(config.headers[0].headers.map(({key,value})=>[key.toLowerCase(),value]));
 assert(headers['content-security-policy'].includes("script-src 'self' https://cdn.sheetjs.com"));
 assert(!/script-src[^;]*unsafe-inline/.test(headers['content-security-policy']));
+assert(!/style-src[^;]*unsafe-inline/.test(headers['content-security-policy']),'Inline CSS must not be allowed');
+assert(headers['content-security-policy'].includes("style-src-attr 'none'"));
+assert(!/\\sstyle=/.test(html),'HTML must not contain style attributes');
+const appJs=fs.readFileSync(path.join(root,'assets/analyzer.js'),'utf8');
+assert(!/style="/.test(appJs),'Generated HTML must not contain style attributes');
 assert(headers['content-security-policy'].includes("frame-ancestors 'none'"));
 assert.equal(headers['x-frame-options'],'DENY');
 assert.equal(headers['x-content-type-options'],'nosniff');

@@ -708,9 +708,18 @@ function renderResults(){
   const range=high-low||1;
   $("waterfall").innerHTML=rows.map(r=>`<div class="waterfall-row">
     <div>${r.kind==="deduction"?"↓ ":r.kind==="supported"?"= ":""}${esc(r.label)}</div>
-    <div class="waterfall-track" aria-hidden="true"><div class="waterfall-fill ${r.kind}" style="left:${(Math.min(r.start,r.end)-low)/range*100}%;width:${Math.abs(r.end-r.start)/range*100}%;${r.amount===0?"min-width:0;":""}"></div></div>
+    <div class="waterfall-track" aria-hidden="true"><div class="waterfall-fill ${r.kind}"></div></div>
     <div class="waterfall-value">${r.kind==="deduction"?"− ":""}${fmtMoney(r.amount)}<div class="small">${r.count} deal${r.count===1?"":"s"}</div></div>
   </div>`).join("");
+  // Assign calculated chart geometry through CSSOM, not HTML style attributes.
+  // CSSOM property assignments remain permitted under a strict style-src policy.
+  const fills=$("waterfall").querySelectorAll(".waterfall-fill");
+  rows.forEach((r,i)=>{
+    const fill=fills[i];
+    fill.style.left=`${(Math.min(r.start,r.end)-low)/range*100}%`;
+    fill.style.width=`${Math.abs(r.end-r.start)/range*100}%`;
+    if(r.amount===0)fill.style.minWidth="0";
+  });
 
   renderContradictions();
   renderProofQueue();
@@ -739,7 +748,7 @@ function renderDeals(){
         <div><h4>Gaps</h4>${d.gaps.length?`<ul>${d.gaps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="empty">No major evidence gaps detected.</div>`}</div>
       </div>
       ${d.contradictions.length?`<div class="contradiction-callout"><h4>Contradictions</h4><ul>${d.contradictions.map(c=>`<li><span class="severity ${c.severity}">${c.severity}</span> — ${esc(c.title)}</li>`).join("")}</ul></div>`:""}
-      <h4 style="margin-top:14px">Next Proof Required</h4>
+      <h4 class="proof-section-title">Next Proof Required</h4>
       ${proofDetails(d)}
     </div>`).join("");
 }

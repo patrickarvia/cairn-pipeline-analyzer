@@ -8,7 +8,7 @@ Branch: `security/zap-hardening-20261205` (not merged into `main`).
 - Added response headers through `vercel.json`: Content Security Policy, frame-ancestors/X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy, and Permissions-Policy.
 - Restricted the homepage's exposed `Access-Control-Allow-Origin` from `*` to the exact production origin; verify effective response headers on the preview host.
 - Added a SHA-384 Subresource Integrity attribute and anonymous CORS mode to the pinned SheetJS 0.20.3 CDN import. The SHA-384 value was independently verified against the vendor-hosted file in GitHub Actions; repeat the check when updating SheetJS. A browser smoke test is still required.
-- The policy currently permits inline CSS (but not inline executable JavaScript) because the application includes static and dynamically generated `style` attributes. Tighten this after browser verification.
+- The policy now prohibits HTML inline styles. Former static styles use CSS classes; dynamic waterfall geometry uses CSSOM style property assignments. Recheck browser functionality and CSP logs after this change.
 - Third-party HSTS warnings from SheetJS and Google are not application-server findings.
 
 ## Required pre-merge checks
